@@ -7,7 +7,9 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
 
   images: {
-    remotePatterns: [],
+    // Slike u /public su već optimizovane (WebP), pa se serviraju direktno,
+    // bez Vercel Image Optimization (transformacije i čitanja keša).
+    unoptimized: true,
   },
 
   async headers() {

@@ -47,20 +47,16 @@ export default async function HomePage({ params }: Props) {
     <>
       {/* Hero */}
       <section className="relative flex h-[calc(100vh-4.5rem)] flex-col justify-end overflow-hidden bg-[#1a1a1a]">
-        <Image
-          src="/Gemini_Generated_Image_ce6lxice6lxice6l (1) (1).png"
-          alt="PB Architect"
-          fill
-          className="hidden object-cover md:block"
-          priority
-        />
-        <Image
-          src="/heromob.webp"
-          alt="PB Architect"
-          fill
-          className="block object-cover md:hidden"
-          priority
-        />
+        {/* <picture> da pregledač skine samo sliku za svoju širinu ekrana */}
+        <picture>
+          <source media="(min-width: 768px)" srcSet="/herodesk.webp" />
+          <img
+            src="/heromob.webp"
+            alt="PB Architect"
+            fetchPriority="high"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </picture>
         <div className="absolute inset-0 z-[1] bg-gradient-to-b from-black/10 via-black/30 to-black/70" />
         <div className="relative z-10 mx-auto w-full max-w-7xl pb-6 pt-8">
           <div className="px-6">
